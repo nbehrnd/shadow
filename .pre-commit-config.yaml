@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/hukkin/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        args: [
+          "--wrap=80",  # set to match rule MD013 of ruby-mdl/markdownlint.
+#          "--bullet=*",  # retain `*` in bullet lists (requires mdformat-lists)
+        ]
+        # complementary plugins to mdformat
+        additional_dependencies:
+#        - mdformat-lists
+        - mdformat-gfm
+        - mdformat-footnote
+        - mdformat-black
+        - black
