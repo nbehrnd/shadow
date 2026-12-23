@@ -13,25 +13,26 @@ before building it. We recommend using the dependency installation commands
 provided by the distributions to install them. Some examples below.
 
 Debian:
+
 ```
 apt-get build-dep shadow
 ```
 
 Fedora:
+
 ```
 dnf builddep shadow-utils
 ```
 
 An alternative would be to take a look at the CI workflow
-[file](../../.github/workflows/runner.yml)
-and get the package names from there. This has the advantage that it
-also includes new dependencies needed for the development version
-which might have not been present in the last release.
+[file](../../.github/workflows/runner.yml) and get the package names from there.
+This has the advantage that it also includes new dependencies needed for the
+development version which might have not been present in the last release.
 
 ### Configure
 
-The first step is to configure it. You can use the
-`autogen.sh` script provided by the project. Example:
+The first step is to configure it. You can use the `autogen.sh` script provided
+by the project. Example:
 
 ```
 ./autogen.sh --without-selinux --enable-man --with-yescrypt
@@ -56,8 +57,8 @@ make install
 
 ## Containers
 
-Alternatively, you can use the preconfigured container builders
-to build, install, and test shadow in an isolated environment.
+Alternatively, you can use the preconfigured container builders to build,
+install, and test shadow in an isolated environment.
 
 The container workflow supports two execution modes:
 
@@ -85,13 +86,13 @@ share/container-build.sh
 
 ## Privileged builds and tests
 
-Most development and CI scenarios should use the default (unprivileged)
-mode. It is sufficient for validating core functionality and avoids
-unnecessary exposure to elevated capabilities.
+Most development and CI scenarios should use the default (unprivileged) mode. It
+is sufficient for validating core functionality and avoids unnecessary exposure
+to elevated capabilities.
 
-Privileged mode is available for tests that require kernel-level
-operations such as BTRFS subvolumes, loop devices, or filesystem mounts.
-The correct topology is selected automatically based on the mode.
+Privileged mode is available for tests that require kernel-level operations such
+as BTRFS subvolumes, loop devices, or filesystem mounts. The correct topology is
+selected automatically based on the mode.
 
 To run privileged builds across all distributions:
 
@@ -108,35 +109,39 @@ sudo ansible-playbook share/ansible/playbook.yml \
   -e "privileged_mode=true"
 ```
 
-Privileged containers should be used in disposable environments (for
-example, a VM or a temporary development system). While they are useful
-for certain scenarios, most development workflows do not require them.
+Privileged containers should be used in disposable environments (for example, a
+VM or a temporary development system). While they are useful for certain
+scenarios, most development workflows do not require them.
 
 ### Container troubleshooting
 
-When working with containers for testing or development,
-you may encounter issues.
-Here are common troubleshooting steps:
+When working with containers for testing or development, you may encounter
+issues. Here are common troubleshooting steps:
 
 **Post-test inspection:**
+
 - **Container persistence**: after tests complete, containers are left running
   to allow inspection of the test environment and debugging of any failures.
-  This enables you to examine logs, file states, and system configuration
-  that existed when tests ran.
+  This enables you to examine logs, file states, and system configuration that
+  existed when tests ran.
 
-**Container management:**
-If using a privileged container, you will need to be root to execute these commands.
+**Container management:** If using a privileged container, you will need to be
+root to execute these commands.
+
 - **List containers**: `docker ps -a` to see all containers and their status.
-- **Access container**: `docker exec -it <container-name> bash` to get shell access.
+- **Access container**: `docker exec -it <container-name> bash` to get shell
+  access.
 - **Container logs**: `docker logs <container-name>` to view container output.
-- **Remove containers**: `docker rm <container-name>` to clean up stopped containers.
+- **Remove containers**: `docker rm <container-name>` to clean up stopped
+  containers.
 
 **Common issues:**
-- **Container not found**: ensure you've run the Ansible playbook
-  to create the required containers.
-- **Permission issues**: verify the container has proper privileges
-  for user/group operations.
-- **Network connectivity**: check that containers can communicate
-  if tests involve network operations.
-- **Resource constraints**: ensure sufficient disk space and memory
-  for container operations.
+
+- **Container not found**: ensure you've run the Ansible playbook to create the
+  required containers.
+- **Permission issues**: verify the container has proper privileges for
+  user/group operations.
+- **Network connectivity**: check that containers can communicate if tests
+  involve network operations.
+- **Resource constraints**: ensure sufficient disk space and memory for
+  container operations.
