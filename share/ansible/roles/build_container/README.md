@@ -1,30 +1,26 @@
-Role Name
-=========
+# Role Name
 
 Builds unprivileged and privileged container images.
 
-Role Variables
---------------
+## Role Variables
 
 * `image[distribution]` defines the container image URL.
 
-Example Playbook
-----------------
+## Example Playbook
 
 Usage example:
 
-    - hosts: localhost
-      become: true
-      roles:
-        - role: build_container_privileged
+```
+- hosts: localhost
+  become: true
+  roles:
+    - role: build_container_privileged
+```
 
-License
--------
+## License
 
 BSD
 
-Author Information
-------------------
+## Author Information
 
-Iker Pedrosa <ipedrosa@redhat.com>
-Hadi Chokr <hadichokr@icloud.com>
+Iker Pedrosa <ipedrosa@redhat.com> Hadi Chokr <hadichokr@icloud.com>

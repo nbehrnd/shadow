@@ -32,9 +32,9 @@ git config user.name "John Smith"
 git config user.email "john.smith@home.com"
 ```
 
-**Note**: this will setup the user information only for this repository. You
-can also add `--global` switch to the `git config` command to setup these
-options globally and thus making them available in every git repository.
+**Note**: this will setup the user information only for this repository. You can
+also add `--global` switch to the `git config` command to setup these options
+globally and thus making them available in every git repository.
 
 * Create a working branch
 
@@ -59,8 +59,8 @@ to get an idea on how to write a good commit message.
 git push $ghusername my-changes --force
 ```
 
-* Open a Pull Request against shadow project by clicking on the link provided
-in the output of the previous step
+* Open a Pull Request against shadow project by clicking on the link provided in
+  the output of the previous step
 
 * Make sure that all Continuous Integration checks are green and wait review
 

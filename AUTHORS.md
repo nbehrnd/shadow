@@ -1,8 +1,8 @@
-Thanks to at least the following people for sending patches, bug
-reports and various comments. This list may be incomplete, I received
-a lot of mail...
+Thanks to at least the following people for sending patches, bug reports and
+various comments. This list may be incomplete, I received a lot of mail...
 
 # Maintainers
+
 * Marek Michałkiewicz <marekm72@gmail.com> (1995-2000)
 * Tomasz Kłoczko <kloczek@pld.org.pl> (2000-2007)
 * Nicolas François <nicolas.francois@centraliens.net> (2007-2014)
@@ -19,6 +19,7 @@ To verify signatures on releases, use the following keys under keys/ :
 * Alejandro Colomar: keys/A9348594CE31283A826FBDD8D57633D441E25BB5.asc
 
 # Authors and contributors
+
 * Adam Rudnicki <adam@v-lo.krakow.pl>
 * Alan Curry <pacman@tardis.mars.net>
 * Aleksa Sarai <cyphar@cyphar.com>

@@ -1,23 +1,21 @@
-Role Name
-=========
+# Role Name
 
 Run system tests.
 
-Example Playbook
-----------------
+## Example Playbook
 
 Usage example:
 
-    - hosts: localhost
-      roles:
-        - role: run_system_tests
+```
+- hosts: localhost
+  roles:
+    - role: run_system_tests
+```
 
-License
--------
+## License
 
 BSD
 
-Author Information
-------------------
+## Author Information
 
 Iker Pedrosa <ipedrosa@redhat.com>
